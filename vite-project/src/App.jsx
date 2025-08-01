@@ -13,11 +13,14 @@ import ViewUsers from './pages/admin/viewusers';
 import UserData from './pages/admin/viewuserdata';
 import AdminRegisterUser from './pages/admin/register user';
 import ProtectedRoute from './routes/protectedroutes';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+
 
 function App() {
   const { user, logout, role } = useAuth();
-  const [showLogin, setShowLogin] = React.useState(false);
-  const [showRegister, setShowRegister] = React.useState(false);
+  // const [showLogin, setShowLogin] = React.useState(false);
+  // const [showRegister, setShowRegister] = React.useState(false);
 
   return (
     <>
@@ -39,12 +42,13 @@ function App() {
         )}
 
         <div className="login-section">
-          {!user ? (
-            <>
-              <button onClick={() => setShowLogin(true)}>Login</button>
-              <button onClick={() => setShowRegister(true)}>Register</button>
-            </>
-          ) : (
+        {!user ? (
+  <>
+    <Link to="/login"><button>Login</button></Link>
+    <Link to="/register"><button>Register</button></Link>
+  </>
+) : (
+
             <div className="dropdown">
               <span>{user.username} ▼</span>
               <div className="dropdown-content">
@@ -57,11 +61,14 @@ function App() {
         </div>
       </div>
 
-      {showLogin && <LoginForm onClose={() => setShowLogin(false)} />}
-      {showRegister && <RegisterForm onClose={() => setShowRegister(false)} />}
+      {/* {showLogin && <LoginForm onClose={() => setShowLogin(false)} />}
+      {showRegister && <RegisterForm onClose={() => setShowRegister(false)} />} */}
 
       <Routes>
         <Route path="/home" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+<Route path="/register" element={<RegisterPage />} />
+
         <Route path="/view-profile" element={<ProtectedRoute><ViewProfile /></ProtectedRoute>} />
         <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
         <Route path="/add-data" element={<ProtectedRoute><AddData /></ProtectedRoute>} />
